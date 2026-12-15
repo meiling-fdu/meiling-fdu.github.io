@@ -19,22 +19,35 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="site-nav page-shell" aria-label="Page sections"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#resources">Resources</a><a href="#experience">Experience</a><a href="#service">Service</a><a href="#talks">Talks</a></nav>
   <main id="main-content" class="page-shell">
     <!-- HEADER -->
     <header class="profile-header" aria-labelledby="page-title">
       <div class="profile-content">
         <h1 id="page-title">Meiling Li</h1>
-        <p class="profile-bio prose">I am a direct-entry Ph.D. candidate in Cyberspace Security at Fudan University, advised by <span class="advisor-name">Prof. <a class="advisor-link" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=P76GtHwAAAAJ" target="_blank" rel="noopener noreferrer">Xinpeng Zhang</a></span> and <span class="advisor-name">Prof. <a class="advisor-link" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=90AsMtQAAAAJ" target="_blank" rel="noopener noreferrer">Zhenxing Qian</a></span>, and a visiting Ph.D. student at the University of Siena (DIISM / VIPP Lab), where I work with <span class="advisor-name">Prof. <a class="advisor-link" href="https://scholar.google.com/citations?hl=it&amp;user=ntRScY8AAAAJ" target="_blank" rel="noopener noreferrer">Mauro Barni</a></span>. I received my B.Sc. in Software Engineering from Shandong University. My research focuses on AI-generated image forensics, particularly synthetic image detection and source attribution, with current interests in training-free and reference-based attribution, open-set and evolving-source attribution, robustness and generalization, and trustworthy generative AI.</p>
+        <p class="affiliation">Ph.D. Candidate in Cyberspace Security, Fudan University</p>
+        <p class="profile-bio prose">I am a direct-entry Ph.D. candidate in Cyberspace Security at Fudan University, advised by <span class="advisor-name">Prof. <a class="advisor-link" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=P76GtHwAAAAJ" target="_blank" rel="noopener noreferrer">Xinpeng Zhang</a></span> and <span class="advisor-name">Prof. <a class="advisor-link" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=90AsMtQAAAAJ" target="_blank" rel="noopener noreferrer">Zhenxing Qian</a></span>. I was a visiting Ph.D. researcher at the VIPP Lab, University of Siena, supported by the China Scholarship Council (CSC), under the supervision of <span class="advisor-name">Prof. <a class="advisor-link" href="https://scholar.google.com/citations?hl=it&amp;user=ntRScY8AAAAJ" target="_blank" rel="noopener noreferrer">Mauro Barni</a></span>. I received my B.Sc. in Software Engineering from Shandong University. My research focuses on AI-generated image forensics, particularly synthetic image detection, source attribution, and content authenticity.</p>
         <nav class="profile-links" aria-label="Profile links">
           <a href="mailto:mlli20@fudan.edu.cn">Email</a>
           <span class="profile-link-group"><span class="profile-separator" aria-hidden="true">·</span><a href="https://scholar.google.com/citations?user=rOOhvV0AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a></span>
           <span class="profile-link-group"><span class="profile-separator" aria-hidden="true">·</span><a href="https://github.com/meiling-fdu" target="_blank" rel="noopener noreferrer">GitHub</a></span>
           <span class="profile-link-group"><span class="profile-separator" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/meiling-li-fdu/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
           <span class="profile-link-group"><span class="profile-separator" aria-hidden="true">·</span><a href="https://blog.csdn.net/qq_36332660" target="_blank" rel="noopener noreferrer">CSDN</a></span>
+          <span class="profile-link-group"><span class="profile-separator" aria-hidden="true">·</span><a href="https://huggingface.co/Meilinger00" target="_blank" rel="noopener noreferrer">Hugging Face</a></span>
         </nav>
       </div>
       <img class="profile-photo" src="assets/images/profile.png" alt="Portrait of Meiling Li">
     </header>
+
+    <section class="section-block research" id="research" aria-labelledby="research-title">
+      <div class="section-heading"><h2 id="research-title">Research</h2></div>
+      <p class="research-intro">I study forensic representations and evaluation protocols that remain reliable as image generators evolve and unseen sources emerge.</p>
+      <dl class="research-directions">
+        <div><dt>Synthetic Image Detection</dt><dd>Generalizable detection across diverse generative models, distribution shifts, and real-world post-processing.</dd></div>
+        <div><dt>Synthetic Image Source Attribution</dt><dd>Training-free and reference-based attribution, forensic representations, reference selection, and data scarcity.</dd></div>
+        <div><dt>Open-world and Hierarchical Attribution</dt><dd>Unknown-generator handling, known-ancestor identification, and scalable evaluation for evolving sources.</dd></div>
+      </dl>
+    </section>
 
     <!-- NEWS -->
     <section class="section-block news" aria-labelledby="news-title">
@@ -44,46 +57,42 @@
       <ol class="news-list">
         <li class="news-item">
           <time datetime="2026-12-10">Dec 2026</time>
-          <a class="news-title" href="https://arxiv.org/abs/2612.16110">Unknown Sources, Known Ancestors: Benchmarking Hierarchical Open-Set Synthetic Image Source Attribution</a>
+          <a class="news-title" href="https://arxiv.org/abs/2612.16110">HieraSIA-Bench preprint released on arXiv.</a>
           <span class="news-meta">Preprint</span>
         </li>
         <li class="news-item">
           <time datetime="2026-12-10">Dec 2026</time>
-          <a class="news-title" href="https://wifs2026.utt.fr/technical-program">Deepfake Detection session chair</a>
-          <span class="news-meta news-meta--venue">IEEE WIFS 2026</span>
-        </li>
-        <li class="news-item">
-          <time datetime="2026-12-09">Dec 2026</time>
-          <a class="news-title" href="https://arxiv.org/abs/2607.12052">Representation and Reference Selection in Training-Free Synthetic Image Attribution</a>
+          <span class="news-title">Presented <a href="https://arxiv.org/abs/2607.12052">RefPrint</a> and <a href="https://wifs2026.utt.fr/technical-program">chaired a session</a> in Sendai, Japan.</span>
           <span class="news-meta news-meta--venue">IEEE WIFS 2026</span>
         </li>
         <li class="news-item">
           <time datetime="2026-07">Jul 2026</time>
-          <a class="news-title" href="https://doi.org/10.1109/OJSP.2026.3710125">Source Attribution of AI-Generated Images in Data Scarcity Conditions via Training-Free Resynthesis</a>
+          <a class="news-title" href="https://doi.org/10.1109/OJSP.2026.3710125">Training-free resynthesis for source attribution published.</a>
           <span class="news-meta news-meta--venue">IEEE Open Journal of Signal Processing</span>
         </li>
         <li class="news-item">
           <time datetime="2026-06">Jun 2026</time>
-          <a class="news-title" href="https://zenodo.org/records/20814592">Source Attribution of AI-Generated Images: a Principled Survey</a>
+          <a class="news-title" href="https://zenodo.org/records/20814592">Source attribution survey preprint released.</a>
           <span class="news-meta">Preprint</span>
         </li>
         <li class="news-item">
           <time datetime="2026-01">Jan 2026</time>
-          <a class="news-title" href="https://www.cjig.cn/en/article/doi/10.11834/jig.250053/?viewType=HTML">Survey on artificial intelligence-generated image detection</a>
+          <a class="news-title" href="https://www.cjig.cn/en/article/doi/10.11834/jig.250053/?viewType=HTML">AI-generated image detection survey published.</a>
           <span class="news-meta news-meta--venue">Journal of Image and Graphics</span>
         </li>
         <li class="news-item">
           <time datetime="2025-10">Oct 2025</time>
-          <a class="news-title" href="https://openaccess.thecvf.com/content/ICCV2025/html/Li_Bridging_the_Gap_Between_Ideal_and_Real-world_Evaluation_Benchmarking_AI-Generated_ICCV_2025_paper.html">Bridging the Gap Between Ideal and Real-world Evaluation: Benchmarking AI-Generated Image Detection in Challenging Scenarios</a>
+          <a class="news-title" href="https://openaccess.thecvf.com/content/ICCV2025/html/Li_Bridging_the_Gap_Between_Ideal_and_Real-world_Evaluation_Benchmarking_AI-Generated_ICCV_2025_paper.html">Real-world AI-generated image detection benchmark published.</a>
           <span class="news-meta news-meta--venue">ICCV 2025</span>
         </li>
       </ol>
     </section>
 
     <!-- SELECTED PUBLICATIONS -->
-    <section class="section-block publications" aria-labelledby="publications-title">
+    <section class="section-block publications" id="publications" aria-labelledby="publications-title">
       <div class="section-heading">
         <h2 id="publications-title">Selected Publications</h2>
+        <a class="section-more" href="https://scholar.google.com/citations?user=rOOhvV0AAAAJ&amp;hl=zh-CN">Full publication list on Google Scholar</a>
       </div>
       <div class="publication-list">
         <article class="publication-entry">
@@ -93,7 +102,7 @@
             <h3 class="publication-title">Unknown Sources, Known Ancestors: Benchmarking Hierarchical Open-Set Synthetic Image Source Attribution</h3>
             <p class="publication-authors"><strong>Meiling Li</strong>, Pietro Bongini, Kai Zeng, Zhenxing Qian, Xinpeng Zhang, Benedetta Tondi, Mauro Barni</p>
             <p class="publication-venue">arXiv preprint, 2026</p>
-            <p class="publication-description prose">A large-scale benchmark for hierarchical open-set synthetic image source attribution, comprising 1.828 million images from 183 generator instances across 54 model families and three generation paradigms.</p>
+            <p class="publication-description prose">A benchmark for hierarchical open-set attribution, evaluating whether systems can identify known ancestors of unknown sources. It comprises 1.828 million images from 183 generator instances across 54 families and three generation paradigms.</p>
             <p class="publication-links"><a href="https://arxiv.org/abs/2612.16110">arXiv</a><a href="https://huggingface.co/datasets/Meilinger00/HieraSIA-Bench">Dataset</a></p>
           </div>
         </article>
@@ -104,8 +113,8 @@
             <h3 class="publication-title">Representation and Reference Selection in Training-Free Synthetic Image Attribution</h3>
             <p class="publication-authors"><strong>Meiling Li</strong>, Pietro Bongini, Benedetta Tondi, Mauro Barni</p>
             <p class="publication-venue">IEEE International Workshop on Information Forensics and Security (WIFS), 2026</p>
-            <p class="publication-description prose">A controlled study of how representation space and source-specific reference selection interact in training-free synthetic-image attribution.</p>
-            <p class="publication-links"><a href="https://arxiv.org/abs/2607.12052">arXiv</a><a href="assets/files/wifs2026-refprint-slides.pdf">Slides</a></p>
+            <p class="publication-description prose">A controlled study of how representation and reference selection interact in training-free attribution, examining intermediate features, semantic alignment, and reference budgets.</p>
+            <p class="publication-links"><a href="https://arxiv.org/abs/2607.12052">arXiv</a><a href="https://github.com/meiling-fdu/RefPrint">Project</a><a href="https://huggingface.co/datasets/Meilinger00/BC-Attr-6">BC-Attr-6</a><a href="https://huggingface.co/datasets/Meilinger00/COCO-Attr">COCO-Attr</a><a href="assets/files/wifs2026-refprint-slides.pdf">Slides</a></p>
           </div>
         </article>
 
@@ -160,61 +169,71 @@
     </section>
 
     <!-- RESEARCH RESOURCES -->
-    <section class="section-block projects" aria-labelledby="projects-title">
+    <section class="section-block projects" id="resources" aria-labelledby="projects-title">
       <div class="section-heading">
         <h2 id="projects-title">Research Resources</h2>
       </div>
       <div class="project-list">
         <article class="project-entry">
+          <img class="project-thumbnail" src="assets/images/publications/hierasia-bench.webp" alt="Hierarchical source structure and decisions for unknown generators" width="1200" height="750" loading="lazy">
+          <div class="project-content"><p class="project-label">Benchmark and dataset</p><h3>HieraSIA-Bench</h3><p>A reusable benchmark for evaluating known-ancestor attribution and rejection of unseen image generators.</p><p class="publication-links"><a href="https://arxiv.org/abs/2612.16110">arXiv</a><a href="https://huggingface.co/datasets/Meilinger00/HieraSIA-Bench">Dataset</a></p></div>
+        </article>
+        <article class="project-entry">
           <img class="project-thumbnail" src="assets/images/projects/research-landscape.webp" alt="Research Landscape interface with filters, publication statistics, and institution markers on a world map" width="1280" height="720" loading="lazy">
           <div class="project-content">
             <p class="project-label">Interactive literature map</p>
             <h3>Synthetic Image Detection &amp; Attribution Landscape</h3>
-            <p class="prose">An interactive academic research map for exploring AI-generated image detection and synthetic-image source attribution across papers, authors, institutions, venues, tasks, and geographic locations.</p>
-            <p class="project-features">Paper browsing · Task, venue &amp; year filters · Institution mapping · Metadata exploration · Landscape visualization</p>
+            <p class="prose">An interactive research map for exploring literature and trends in synthetic image detection and source attribution, browsing publications and venues, and mapping research institutions.</p>
             <p class="publication-links"><a href="https://meiling-fdu.github.io/synthetic-image-research-map/web/?dataset=preview">Website</a><a href="https://github.com/meiling-fdu/synthetic-image-research-map">GitHub</a></p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- SELECTED ACTIVITIES & SERVICE -->
-    <section class="section-block activities" aria-labelledby="activities-title">
+    <section class="section-block experience" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading"><h2 id="experience-title">Education &amp; Research Experience</h2></div>
+      <dl class="compact-list">
+        <div><dt>Fudan University</dt><dd>Ph.D. candidate in Cyberspace Security · Advisors: Xinpeng Zhang and Zhenxing Qian</dd></div>
+        <div><dt>University of Siena</dt><dd>Visiting Ph.D. Researcher, VIPP Lab, Department of Information Engineering and Mathematics · Host: Mauro Barni · Supported by CSC</dd></div>
+        <div><dt>Shandong University</dt><dd>B.Sc. in Software Engineering</dd></div>
+      </dl>
+    </section>
+
+    <section class="section-block service" id="service" aria-labelledby="service-title">
+      <div class="section-heading"><h2 id="service-title">Academic Service</h2></div>
+      <dl class="compact-list">
+        <div><dt>Conference Service</dt><dd>Session Chair, <a href="https://wifs2026.utt.fr/technical-program">Deepfake Detection</a> · IEEE WIFS 2026 · Sendai, Japan · December 10, 2026</dd></div>
+        <div><dt>Journal Reviewer</dt><dd>IEEE Transactions on Information Forensics and Security (TIFS)</dd></div>
+        <div><dt>Conference Reviewer</dt><dd>AAAI 2026 · IJCNN 2025 · WWW 2025</dd></div>
+      </dl>
+    </section>
+
+    <section class="section-block activities" id="talks" aria-labelledby="activities-title">
       <div class="section-heading">
-        <h2 id="activities-title">Selected Activities &amp; Service</h2>
+        <h2 id="activities-title">Selected Talks &amp; Presentations</h2>
       </div>
-      <dl class="activity-list">
-        <div class="activity-row">
-          <dt>2026</dt>
-          <dd class="activity-title"><a href="https://wifs2026.utt.fr/technical-program">Deepfake Detection</a></dd>
-          <dd class="activity-meta">Session Chair · IEEE WIFS 2026 · Sendai, Japan · December 10</dd>
-        </div>
-        <div class="activity-row">
+      <div class="activity-list">
+        <dl class="activity-row">
           <dt>2026</dt>
           <dd class="activity-title"><cite>Representation and Reference Selection in Training-Free Synthetic Image Attribution</cite></dd>
           <dd class="activity-meta">Oral Presentation · IEEE WIFS 2026 · Sendai, Japan · December 9 · <a href="assets/files/wifs2026-refprint-slides.pdf">Slides</a></dd>
-        </div>
-        <div class="activity-row">
+        </dl>
+        <dl class="activity-row">
           <dt>2025</dt>
           <dd class="activity-title"><cite>Detection and Source Attribution of AI-Generated Images</cite></dd>
           <dd class="activity-meta">Invited Talk · European Chinese Students and Scholars Seminar · Online</dd>
-        </div>
-        <div class="activity-row">
+        </dl>
+        <dl class="activity-row">
           <dt>2025</dt>
           <dd class="activity-title"><cite>Leveraging Re-Synthesis for Robust Attribution of Diffusion Model-Generated Images</cite></dd>
           <dd class="activity-meta">Poster · IJCNN · Rome</dd>
-        </div>
-        <div class="activity-row">
+        </dl>
+        <dl class="activity-row">
           <dt>2025</dt>
           <dd class="activity-title"><cite>Detection and Source Attribution of AI-Generated Images</cite></dd>
           <dd class="activity-meta">Invited Talk · CSSUI PhD Scholars Forum · Rome</dd>
-        </div>
-        <div class="activity-row">
-          <dt>Service</dt>
-          <dd class="activity-title">Invited Reviewer</dd>
-          <dd class="activity-meta">Journals: IEEE Transactions on Information Forensics and Security (TIFS)<br>Conferences: AAAI 2026 · IJCNN 2025 · WWW 2025</dd>
-        </div>
-      </dl>
+        </dl>
+      </div>
     </section>
   </main>
 
