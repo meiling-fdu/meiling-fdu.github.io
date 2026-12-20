@@ -1,0 +1,127 @@
+body { position: relative; }
+#blog-star { position: relative; width: 32px; flex: none; }
+#star-motion {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+  cursor: pointer;
+}
+#sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(90deg, #f3f5ff87, transparent var(--wing),
+    transparent calc(100% - var(--wing)), #f3f5ff87);
+}
+.spark {
+  display: grid;
+  position: absolute;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: manipulation;
+  border-radius: 50%;
+  color: var(--hue);
+}
+#blog-star .spark { top: -.32em; left: 18px; width: 36px; height: 26px; }
+.spark:hover { color: var(--hue); }
+.spark:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 50%; }
+.spark.recent { --hue: #e4b661; --dia: 27px; }
+.orbit {
+  width: var(--dia);
+  height: var(--dia);
+  position: relative;
+  transition: transform .22s ease;
+}
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  background: radial-gradient(closest-side, currentColor, transparent);
+  opacity: .08;
+  transition: opacity .25s;
+  pointer-events: none;
+}
+.orbit svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: glimmer var(--time) ease-in-out var(--offset) infinite;
+}
+.orbit .twin {
+  transform-origin: 19px 4px;
+  animation: echo var(--time) ease-in-out var(--offset) infinite;
+}
+.recent .orbit svg { animation-name: golden; }
+.recent .orbit::before { opacity: .15; }
+.spark:is(:hover, :focus-visible) .orbit { transform: scale(1.3) rotate(9deg); }
+.spark:is(:hover, :focus-visible) .orbit::before { opacity: .23; }
+.spark:is(:hover, :focus-visible) svg { animation: none; filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 65%, transparent)); }
+.spark:active .orbit { transform: scale(.9); }
+.spark i {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: shoot .65s ease-out forwards;
+}
+@keyframes glimmer {
+  0%, 100% { opacity: .42; transform: scale(.83); }
+  18% { opacity: .64; transform: scale(.94); }
+  33% { opacity: .54; transform: scale(.91); }
+  58% { opacity: 1; transform: scale(1.13); }
+  78% { opacity: .7; transform: scale(.97); }
+}
+@keyframes golden {
+  0%, 100% { opacity: .72; transform: scale(.9); }
+  58% { opacity: 1; transform: scale(1.13); }
+}
+@keyframes echo {
+  0%, 100% { opacity: 1; transform: scale(1.1); }
+  54% { opacity: .5; transform: scale(.6); }
+}
+@keyframes shoot {
+  from { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-6px) scale(.83); }
+  to { transform: translate(-50%, -50%) rotate(var(--a)) translateY(var(--r)) scale(.08); opacity: 0; }
+}
+#sky-tip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 7px 11px;
+  background: #2e3051f5;
+  color: white;
+  box-shadow: 0 4px 15px #403d621c;
+  border-radius: 6px;
+  font: 500 12px/1.4 Inter, system-ui, sans-serif;
+  letter-spacing: .01em;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .14s, transform .14s;
+}
+#sky-tip.visible { opacity: 1; transform: none; }
+#sky-tip span { color: #d8dbff; }
+.stars-paused .spark :is(svg, .twin, i) { animation-play-state: paused; }
+@media (max-width: 1109px) {
+  #sky { display: none; }
+  #blog-star .orbit { width: 23px; height: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #star-motion { display: none; }
+  .spark :is(svg, .twin, i) { animation: none; }
+  .spark .orbit, .spark .orbit::before, #sky-tip { transition: none; }
+  .spark:is(:hover, :focus-visible, :active) .orbit { transform: none; }
+}

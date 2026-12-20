@@ -1,0 +1,56 @@
+name: Maintain CSDN archive
+on:
+  workflow_call:
+    inputs:
+      mode:
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: csdn-archive
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    outputs:
+      public_change: ${{ steps.save.outputs.public_change }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify maintenance logic
+        run: python3 -B -m unittest discover -s _tools
+      - name: Update archive
+        env:
+          MODE: ${{ inputs.mode }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [[ "$MODE" == sync && ("$GITHUB_EVENT_NAME" == workflow_dispatch || "$SCHEDULE" == "17 0 * * 0") ]]; then
+            python3 -B _tools/csdn.py sync --reconcile
+          else
+            python3 -B _tools/csdn.py "$MODE"
+          fi
+      - name: Commit changed records only
+        id: save
+        run: |
+          index=assets/data/csdn-posts.json
+          git add -- "$index" .github/csdn-suspects.json
+          if git diff --cached --quiet; then exit 0; fi
+          if ! git diff --cached --quiet -- "$index"; then
+            echo "public_change=true" >> "$GITHUB_OUTPUT"
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Maintain CSDN blog archive'
+          git push origin HEAD:main
+
+  pages:
+    needs: update
+    if: needs.update.outputs.public_change == 'true'
+    permissions:
+      pages: write
+    uses: ./.github/workflows/pages-rebuild.yml

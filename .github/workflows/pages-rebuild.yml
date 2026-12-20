@@ -1,0 +1,17 @@
+name: Rebuild branch-based Pages site
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+    steps:
+      # GITHUB_TOKEN pushes alone do not rebuild a branch-published Pages site.
+      - name: Request a build of the current main branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

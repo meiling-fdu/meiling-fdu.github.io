@@ -1,0 +1,47 @@
+name: Update homepage visits
+on:
+  schedule:
+    - cron: '47 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+# Share the lock with both CSDN jobs, including the checkout and Pages request.
+concurrency:
+  group: csdn-archive
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check extraction with offline fixtures
+        run: python3 -B -m unittest discover -s _tools -p test_visits.py
+      - name: Retrieve homepage visits
+        env:
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          GOATCOUNTER_SITE_CODE: ${{ vars.GOATCOUNTER_SITE_CODE }}
+          GOATCOUNTER_START_DATE: ${{ vars.GOATCOUNTER_START_DATE }}
+        run: python3 -B _tools/visits.py
+      - name: Save only a changed public total
+        id: save
+        run: |
+          git add -- assets/data/homepage-visits.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update homepage visits'
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  pages:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    permissions:
+      pages: write
+    uses: ./.github/workflows/pages-rebuild.yml

@@ -1,0 +1,14 @@
+name: Check CSDN links
+on:
+  schedule:
+    - cron: '41 2 * * 1'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    permissions:
+      contents: write
+      pages: write
+    uses: ./.github/workflows/csdn-maintenance.yml
+    with:
+      mode: check

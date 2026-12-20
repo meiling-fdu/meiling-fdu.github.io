@@ -1,0 +1,6 @@
+# Keep local previews, maintenance code and repository documentation out of Pages.
+exclude:
+  - _tools
+  - .github
+  - README.md
+  - tmp
