@@ -9,7 +9,8 @@ const widths = [1920, 1512, 1440, 1280, 1110, 1024, 768, 390, 375];
 const script = fs.readFileSync(path.join(__dirname, '../assets/js/visits.js'), 'utf8');
 
 async function layouts(page) {
-  for (const count of [1, 12, 1248, 12345, 123456, 1234567, null]) {
+  const counts = [1, 2, 12, 1248, 12345, 123456, 1234567, null];
+  for (const count of counts) {
     await page.unroute('**/homepage-visits.json');
     if (count !== 1248 && count !== null) {
       await page.route('**/homepage-visits.json', route =>
@@ -66,7 +67,7 @@ async function layouts(page) {
       assert(!await page.locator('#visit-tip').isVisible());
     }
   }
-  console.log('63 footer cases passed including overflow, alignment, fallback and layout shifts.');
+  console.log(counts.length * widths.length, 'footer cases passed including overflow, alignment, fallback and layout shifts.');
   await page.route('**/homepage-visits.json', route => route.fulfill({ body: 'invalid' }));
   await page.reload();
   await page.waitForSelector('#blog-star a');

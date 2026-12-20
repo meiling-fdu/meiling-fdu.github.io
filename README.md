@@ -45,7 +45,8 @@ from publication. Random selections are tracked in session storage. The footer p
 The two Actions entry points support manual runs on main. Sync runs every six hours,
 including a deeper listing check at Sunday 00:17 UTC and on manual runs. The link check
 runs Monday at 02:41 UTC. Both use the shared maintenance workflow. It commits only changed
-records, then explicitly requests a branch-based Pages build only when public JSON changed.
+records. When public JSON changes, the shared Pages job checks the latest build for that
+revision and requests one if GitHub has not already queued, started or completed it.
 This assumes Pages serves the root of main and Actions can write to main and request builds.
 If a build request fails after a data commit, rerun the failed Pages job.
 

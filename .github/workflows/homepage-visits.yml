@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: write
     outputs:
-      changed: ${{ steps.save.outputs.changed }}
+      public_revision: ${{ steps.save.outputs.public_revision }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,10 +38,12 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Update homepage visits'
           git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "public_revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   pages:
     needs: update
-    if: needs.update.outputs.changed == 'true'
+    if: needs.update.outputs.public_revision != ''
     permissions:
       pages: write
     uses: ./.github/workflows/pages-rebuild.yml
+    with:
+      revision: ${{ needs.update.outputs.public_revision }}

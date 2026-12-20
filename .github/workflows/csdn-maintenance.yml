@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: write
     outputs:
-      public_change: ${{ steps.save.outputs.public_change }}
+      public_revision: ${{ steps.save.outputs.public_revision }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,17 +40,19 @@ jobs:
           index=assets/data/csdn-posts.json
           git add -- "$index" .github/csdn-suspects.json
           if git diff --cached --quiet; then exit 0; fi
-          if ! git diff --cached --quiet -- "$index"; then
-            echo "public_change=true" >> "$GITHUB_OUTPUT"
-          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Maintain CSDN blog archive'
           git push origin HEAD:main
+          if ! git diff --quiet HEAD^ HEAD -- "$index"; then
+            echo "public_revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
 
   pages:
     needs: update
-    if: needs.update.outputs.public_change == 'true'
+    if: needs.update.outputs.public_revision != ''
     permissions:
       pages: write
     uses: ./.github/workflows/pages-rebuild.yml
+    with:
+      revision: ${{ needs.update.outputs.public_revision }}
