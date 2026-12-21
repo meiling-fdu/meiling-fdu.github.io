@@ -136,11 +136,10 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 
 .publication-entry { display: grid; grid-template-columns: var(--media-width) minmax(0, 1fr); gap: var(--media-gap); align-items: start; padding: 18px 0 19px; border-top: 1px solid var(--divider); }
 .publication-entry:first-child { border-top: 1px solid #b7c5d0; }
-.publication-thumbnail { width: var(--media-width); height: auto; aspect-ratio: 16 / 10; object-fit: contain; align-self: start; border: 1px solid #e1e6ea; border-radius: 0; background: var(--background); }
-.publication-thumbnail { border: 1px solid var(--divider); border-radius: 4px; align-self: center; transition: transform .22s; }
+.figure-link { width: var(--media-width); aspect-ratio: 16 / 10; align-self: center; }
+.publication-thumbnail { width: 100%; height: 100%; object-fit: contain; object-position: center; border: 1px solid var(--divider); border-radius: 4px; background: white; }
 @media (hover: hover) and (pointer: fine) {
   .profile-photo:hover { box-shadow: 0 4px 15px rgb(38 58 78 / 13%); }
-  .publication-thumbnail:hover { transform: scale(1.018); }
 }
 .publication-content { min-width: 0; container-type: inline-size; }
 .publication-title { margin: 0 0 6px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.0625rem, 1rem + 0.125vw, 1.09375rem); font-weight: 600; line-height: 1.34; text-wrap: wrap; text-align: justify; text-align-last: left; }
@@ -337,11 +336,10 @@ h1, h2, h3, p { overflow-wrap: break-word; }
   .section-more { margin-top: 5px; }
   .publication-entry { grid-template-columns: 1fr; gap: 14px; }
   .publication-title { text-align: left; }
-  .publication-thumbnail { width: 100%; max-width: 320px; }
+  .figure-link { width: 100%; max-width: 320px; align-self: start; }
   .activity-row { padding: 9px 0; }
   .service-summary { grid-template-columns: 1fr; gap: 2px; }
   .service-summary dt:not(:first-child) { margin-top: 9px; }
-  .publication-thumbnail { align-self: start; transform-origin: left; }
   .site-footer { flex-direction: column; gap: 0; padding-block: 16px 32px; }
   .site-footer div, .site-footer p { min-height: 44px; }
   .site-footer #star-motion { margin-block: 0; }
@@ -368,5 +366,4 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   a:not(.spark), .site-nav a::after, .profile-photo, .publication-thumbnail, .back-top { transition: none; }
-  .publication-thumbnail:hover { transform: none; }
 }
