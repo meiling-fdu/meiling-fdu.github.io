@@ -17,6 +17,7 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stylesheet.css">
   <link rel="stylesheet" href="assets/starlight.css">
+  <script defer src="assets/js/research-map.js"></script>
   <script defer src="assets/js/homepage.js"></script>
   <script defer src="assets/js/starlight.js"></script>
   <script defer src="assets/js/visits.js" data-site-code="meilinger"></script>
@@ -166,17 +167,25 @@
       <div class="section-heading">
         <h2 id="projects-title">Research Resources</h2>
       </div>
-      <div class="project-list">
-        <article class="project-entry">
-          <img class="project-thumbnail" src="assets/images/projects/research-landscape.webp" alt="Research Landscape interface with filters, publication statistics, and institution markers on a world map" width="1280" height="720" loading="lazy">
-          <div class="project-content">
-            <p class="project-label">Interactive literature map</p>
-            <h3>Synthetic Image Detection &amp; Attribution Landscape</h3>
-            <p class="prose">An interactive research resource for exploring publications, research trends, and institutions in synthetic image detection and source attribution.</p>
-            <p class="publication-links"><a href="https://meiling-fdu.github.io/synthetic-image-research-map/web/?dataset=preview">Website</a><a href="https://github.com/meiling-fdu/synthetic-image-research-map">GitHub</a></p>
+      <article class="research-map" aria-labelledby="map-title">
+        <img class="map-preview" src="assets/images/projects/research-map.webp" alt="Global view of the research map with institution markers and publication filters" width="1440" height="810" loading="lazy">
+        <div class="map-copy">
+          <h3 id="map-title">Synthetic Image Detection &amp; Attribution Landscape</h3>
+          <p>An interactive research map exploring publications, institutions, and research trends in synthetic image detection and source attribution.</p>
+          <div class="map-figures">
+            <dl class="map-stats">
+              <div><dt>Total Papers</dt><dd></dd></div>
+              <div><dt>Published Papers</dt><dd></dd></div>
+              <div><dt>Paper–Institution Links</dt><dd></dd></div>
+            </dl>
+            <span hidden>Statistics unavailable</span>
           </div>
-        </article>
-      </div>
+          <div class="map-links">
+            <a href="https://meiling-fdu.github.io/synthetic-image-research-map/web/?dataset=preview">Explore the Map <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/meiling-fdu/synthetic-image-research-map">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="section-block activities" id="activities" aria-labelledby="activities-title">

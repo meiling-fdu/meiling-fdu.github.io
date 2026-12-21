@@ -1,0 +1,48 @@
+name: Update public Research Map statistics
+on:
+  schedule:
+    - cron: '32 */6 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: csdn-archive
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      public_revision: ${{ steps.save.outputs.public_revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check synchronization with offline fixtures
+        run: python3 -B -m unittest discover -s _tools -p test_research_map.py
+      - name: Validate one published Research Map release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B _tools/research_map.py
+      - name: Save changed statistics only
+        id: save
+        run: |
+          file=assets/data/research-map-stats.json
+          git add -- "$file"
+          if git diff --cached --quiet -- "$file"; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --only -m 'Update public Research Map statistics' -- "$file"
+          # A concurrent update to main will reject this push. Retry from main next run.
+          git push origin HEAD:main
+          echo "public_revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  pages:
+    needs: update
+    if: needs.update.outputs.public_revision != ''
+    permissions:
+      pages: write
+    uses: ./.github/workflows/pages-rebuild.yml
+    with:
+      revision: ${{ needs.update.outputs.public_revision }}
