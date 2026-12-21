@@ -123,8 +123,8 @@ Successive public totals are visible in Git history. Changes reuse the Pages reb
 ### Private event labels
 
 Each activation sends at most one [event](https://www.goatcounter.com/help/events).
-Publication titles use the paper label. Explicit arXiv destinations in news, resources
-and link rows use the arXiv label. Advisor Scholar links share one generic label.
+Publication titles use the paper label. Explicit arXiv destinations in news
+and publication link rows use the arXiv label. Advisor Scholar links share one generic label.
 
 | Area | Event labels |
 | --- | --- |
@@ -142,7 +142,7 @@ test. No email, destination URL, blog post ID, pointer movement or hover data is
 
 - **Profile photo:** the published portrait is `assets/images/profile.png`. Keep its 4:5 display ratio and meaningful alternative text when replacing the image in the future.
 - **CV (optional):** `assets/files/cv.pdf` may be added later for private or future use. The current homepage intentionally has no visible CV link or placeholder.
-- **Publication:** duplicate one `.publication-entry` in the Selected Publications section and update its title, authors, venue, description, and links. Bold only `Meiling Li` in the author list.
+- **Publication:** duplicate one `.publication-entry` in the “Publications in AI-Generated Image Forensics” section and update its title, authors, venue, description, and links. Bold only `Meiling Li` in the author list.
 - **Publication thumbnail:** add an optimized WebP image to `assets/images/publications/`, use a descriptive filename, and update the entry's `src`, dimensions, and meaningful `alt` text.
 - **Project:** duplicate a `.project-entry`, then add only verified descriptions and public links.
 - **News:** add a reverse-chronological `<li>` to `.news-list`, including a machine-readable `datetime`. Use only verified month/year information.
@@ -175,12 +175,12 @@ Aim for publication thumbnails below roughly 100 KB and project images below 300
 - Canonical homepage (`https://meiling-fdu.github.io/`)
 - Research Landscape website (`https://meiling-fdu.github.io/synthetic-image-research-map/web/?dataset=preview`)
 - Research Landscape repository (`https://github.com/meiling-fdu/synthetic-image-research-map`)
-- All links attached to the five selected publications
+- All links attached to the six publications in AI-generated image forensics
 
 ### Already available in this repository
 
 - Research Landscape screenshot (`assets/images/projects/research-landscape.webp`)
-- Five normalized publication thumbnails (`assets/images/publications/`)
+- Six normalized publication thumbnails (`assets/images/publications/`)
 - Favicon fallback (`assets/images/favicon.svg`)
 - Open Graph fallback image (the Research Landscape screenshot)
 

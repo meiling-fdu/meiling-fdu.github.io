@@ -170,11 +170,12 @@ async function analytics(page) {
     'paper-refprint', 'arxiv-refprint', 'code-refprint', 'dataset-bc-attr-6', 'dataset-coco-attr',
     'slides-refprint', 'paper-resynthesis', 'paper-resynthesis', 'paper-attribution-survey',
     'paper-attribution-survey', 'paper-realworld-benchmark', 'paper-realworld-benchmark',
-    'arxiv-realworld-benchmark', 'paper-detection-survey', 'paper-detection-survey', 'arxiv-hierasia-bench',
-    'dataset-hierasia-bench', 'research-map', 'code-research-map', 'slides-refprint',
+    'arxiv-realworld-benchmark', 'paper-detection-survey', 'paper-detection-survey',
+    'research-map', 'code-research-map', 'slides-refprint',
     'blog-random-star', 'blog-gold-star', 'blog-random-star'
   ];
   assert.deepEqual(result.labels, expected);
+  assert.equal(new Set(result.labels).size, 24);
   console.log('Pageview, guard, privacy and event tests passed.', new Set(expected).size, 'event names.');
 }
 
