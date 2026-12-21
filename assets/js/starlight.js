@@ -187,10 +187,13 @@
         const density = Math.round(height / 98 * Math.min(1.55, (wing / 212) ** .65) * 2);
         const total = Math.max(density, recent.length);
         const firstSide = recent.length === total ? 0 : Math.floor(Math.random() * 2);
+        // Leave the fixed button a clear path without changing star density.
+        const gutter = parseFloat(getComputedStyle(main).getPropertyValue('--back-top-gutter')) || 0;
         for (const side of [0, 1]) {
           const count = side ? Math.floor(total / 2) : Math.ceil(total / 2);
           const gold = recent.filter((_, i) => (i + firstSide) % 2 === side);
-          const points = scatter(wing, height, count, gold.length > 0);
+          const inset = side ? gutter : 0;
+          const points = scatter(wing - inset, height, count, gold.length > 0);
           let lastLarge = 0;
           const featured = new Map(gold.map((p, i) => [Math.floor(i * count / gold.length), p]));
           points.forEach(([x, y], i) => {
@@ -201,7 +204,7 @@
             const size = hero ? random(21, 28) : coin < .53 ? random(12.5, 18.5) : random(7.5, 12.2);
             const shape = hero ? (Math.random() > .26 ? duo : spiky) : (Math.random() > .5 ? slim : spiky);
             const a = star(shape, size, colors[Math.floor(Math.random() * colors.length)], post);
-            a.style.left = (side ? width - x : x) + 'px';
+            a.style.left = (side ? width - inset - x : x) + 'px';
             a.style.top = y + 'px';
             if (post) {
               const number = recent.indexOf(post) + 1;

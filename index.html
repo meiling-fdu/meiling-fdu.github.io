@@ -17,12 +17,24 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stylesheet.css">
   <link rel="stylesheet" href="assets/starlight.css">
+  <script defer src="assets/js/homepage.js"></script>
   <script defer src="assets/js/starlight.js"></script>
   <script defer src="assets/js/visits.js" data-site-code="meilinger"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <nav class="site-nav page-shell" aria-label="Page sections"><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#resources">Resources</a><a href="#activities">Activities &amp; Service</a></nav>
+  <nav class="site-nav page-shell" aria-label="Page sections">
+    <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="#resources">Resources</a>
+    <a href="#activities">Activities &amp; Service</a>
+    <button type="button" class="back-top" aria-label="Back to top" hidden>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 16V4m-6 6 6-6 6 6"/>
+      </svg>
+    </button>
+  </nav>
   <main id="main-content" class="page-shell">
     <!-- HEADER -->
     <header class="profile-header" id="about" aria-labelledby="page-title">
@@ -47,34 +59,30 @@
       <div class="section-heading">
         <h2 id="news-title">News</h2>
       </div>
-      <ol class="news-list">
+      <ol class="news-list" id="news-list">
         <li class="news-item">
           <time datetime="2026-12-10">Dec 2026</time>
-          <a class="news-title" href="https://arxiv.org/abs/2612.16110">HieraSIA-Bench preprint released on arXiv.</a>
+          <span class="news-title"><a href="https://arxiv.org/abs/2612.16110">HieraSIA-Bench</a> preprint released on arXiv.</span>
         </li>
         <li class="news-item">
           <time datetime="2026-12-10">Dec 2026</time>
-          <span class="news-title">Presented <a href="https://arxiv.org/abs/2607.12052">RefPrint</a> and <a href="https://wifs2026.utt.fr/technical-program">chaired a session</a> in Sendai, Japan.</span>
-          <span class="news-meta news-meta--venue">IEEE WIFS 2026</span>
+          <span class="news-title">Presented <a href="https://arxiv.org/abs/2607.12052">RefPrint</a> and <a href="https://wifs2026.utt.fr/technical-program">chaired a session</a> at <strong>IEEE WIFS 2026</strong> in Sendai, Japan.</span>
         </li>
         <li class="news-item">
           <time datetime="2026-07">Jul 2026</time>
-          <a class="news-title" href="https://doi.org/10.1109/OJSP.2026.3710125">Training-free resynthesis for source attribution published.</a>
-          <span class="news-meta news-meta--venue">IEEE Open Journal of Signal Processing</span>
+          <span class="news-title">Our work on <a href="https://doi.org/10.1109/OJSP.2026.3710125">training-free resynthesis for source attribution</a> was published in the <strong>IEEE Open Journal of Signal Processing</strong>.</span>
         </li>
         <li class="news-item">
           <time datetime="2026-06">Jun 2026</time>
-          <a class="news-title" href="https://zenodo.org/records/20814592">Source attribution survey preprint released.</a>
+          <span class="news-title">Our <a href="https://zenodo.org/records/20814592">source attribution survey</a> is available as a preprint.</span>
         </li>
         <li class="news-item">
           <time datetime="2026-01">Jan 2026</time>
-          <a class="news-title" href="https://www.cjig.cn/en/article/doi/10.11834/jig.250053/?viewType=HTML">AI-generated image detection survey published.</a>
-          <span class="news-meta news-meta--venue">Journal of Image and Graphics</span>
+          <span class="news-title">Our <a href="https://www.cjig.cn/en/article/doi/10.11834/jig.250053/?viewType=HTML">AI-generated image detection survey</a> was published in the <strong>Journal of Image and Graphics</strong>.</span>
         </li>
         <li class="news-item">
           <time datetime="2025-10">Oct 2025</time>
-          <a class="news-title" href="https://openaccess.thecvf.com/content/ICCV2025/html/Li_Bridging_the_Gap_Between_Ideal_and_Real-world_Evaluation_Benchmarking_AI-Generated_ICCV_2025_paper.html">Real-world AI-generated image detection benchmark published.</a>
-          <span class="news-meta news-meta--venue">ICCV 2025</span>
+          <span class="news-title">Our <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Li_Bridging_the_Gap_Between_Ideal_and_Real-world_Evaluation_Benchmarking_AI-Generated_ICCV_2025_paper.html">real-world AI-generated image detection benchmark</a> appeared at <strong>ICCV 2025</strong>.</span>
         </li>
       </ol>
     </section>
@@ -175,7 +183,8 @@
       <div class="section-heading">
         <h2 id="activities-title">Activities &amp; Service</h2>
       </div>
-      <div class="activity-list" id="talks">
+      <h3 class="activity-heading" id="talks">Talks &amp; Presentations</h3>
+      <div class="activity-list">
         <dl class="activity-row">
           <dt>2026</dt>
           <dd class="activity-title"><cite>Representation and Reference Selection in Training-Free Synthetic Image Attribution</cite></dd>
@@ -197,11 +206,15 @@
           <dd class="activity-meta">Invited Talk · CSSUI PhD Scholars Forum · Rome</dd>
         </dl>
       </div>
-      <div class="service-summary" id="service">
-        <p><strong>Session Chair:</strong> <a href="https://wifs2026.utt.fr/technical-program">Deepfake Detection</a> · IEEE WIFS 2026 · Sendai, Japan · December 10, 2026</p>
-        <p><strong>Journal Reviewer:</strong> IEEE Transactions on Information Forensics and Security (TIFS)</p>
-        <p><strong>Conference Reviewer:</strong> AAAI 2026 · IJCNN 2025 · WWW 2025</p>
-      </div>
+      <h3 class="activity-heading" id="service">Academic Service</h3>
+      <dl class="service-summary">
+        <dt>Session Chair</dt>
+        <dd><a href="https://wifs2026.utt.fr/technical-program">Deepfake Detection</a> · IEEE WIFS 2026 · Sendai, Japan · December 10, 2026</dd>
+        <dt>Journal Reviewer</dt>
+        <dd>IEEE Transactions on Information Forensics and Security (TIFS)</dd>
+        <dt>Conference Reviewer</dt>
+        <dd>AAAI 2026 · IJCNN 2025 · WWW 2025</dd>
+      </dl>
     </section>
   </main>
 
